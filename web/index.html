@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Football Shot Lab — 射门实验室 · 3D</title>
+<style>
+  :root{
+    --bg:#0b1016; --panel:#0f1720; --line:#1e2b3a; --ink:#e8eef6; --sub:#8fa3b8;
+    --dim:#7d8ea3; --yel:#ffd166; --cy:#4cc9f0; --pk:#f72585; --gn:#2ee6a8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  #app{max-width:1420px;margin:0 auto;padding:16px 18px 36px}
+  header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+  h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.2px}
+  .sub{color:var(--sub);font-size:12.5px}
+  .hint{color:var(--dim);font-size:12px;margin-left:auto}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 428px;gap:16px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+  #scene{display:block;width:100%;height:auto;border-radius:12px;cursor:grab;touch-action:none}
+  #scene:active{cursor:grabbing}
+  aside{display:flex;flex-direction:column;gap:12px}
+  .card h2{margin:0;padding:9px 13px;font-size:11.5px;font-weight:600;color:var(--dim);
+    letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--line)}
+  .body{padding:11px 13px}
+  #goal{display:block;width:100%;height:auto;cursor:crosshair}
+  .footbar{display:flex;gap:8px;align-items:center;margin-bottom:9px}
+  .foot{cursor:pointer;border:1px solid var(--line);background:#0c141c;color:var(--sub);
+    border-radius:8px;padding:5px 14px;font-size:12.5px;font-weight:600;font-family:inherit}
+  .foot.on{border-color:var(--yel);color:var(--yel);background:#151b16}
+  .footnote{color:var(--dim);font-size:11px;margin-left:auto}
+  .techs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .tech{border:1px solid var(--line);border-radius:9px;padding:7px 9px;cursor:pointer;
+    background:#0c141c;transition:border-color .12s,background .12s}
+  .tech:hover{border-color:#33465c}
+  .tech.on{border-color:var(--yel);background:#151b16}
+  .tech .n{font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .tech .d{font-size:10.5px;color:var(--dim);margin-top:2px;line-height:1.35}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  td{padding:4px 0;border-bottom:1px solid #16212c}
+  tr:last-child td{border-bottom:none}
+  td.r{text-align:right;font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap}
+  tr.best td{color:var(--yel)}
+  tr.cur td{background:#131c26}
+  .bar{height:3px;border-radius:2px;display:inline-block;vertical-align:middle;margin-left:6px}
+  .tag{font-size:9.5px;color:#7d8ea3;border:1px solid #23313f;border-radius:4px;padding:0 4px;margin-left:5px}
+  #hud{font-size:12.5px;line-height:1.7;color:var(--sub)}
+  #hud b{color:var(--ink);font-weight:600}
+  #outcome{font-size:15px;font-weight:700;letter-spacing:.4px}
+  .kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;
+    font-size:11px;color:var(--dim);font-family:ui-monospace,monospace}
+  #testout{font-size:11.5px;color:var(--dim);white-space:pre-wrap;font-family:ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Football Shot Lab</h1>
+    <div class="sub">3D shot simulation · 拖拽转视角、瞄门、选脚法</div>
+    <div class="hint"><span class="kbd">1-6</span> 脚法 <span class="kbd">Q</span> 左右脚
+      <span class="kbd">space</span> 射门 <span class="kbd">←→</span> 门将 <span class="kbd">R</span> 重播</div>
+  </header>
+  <main>
+    <div class="card"><canvas id="scene"></canvas></div>
+    <aside>
+      <div class="card">
+        <h2>Goal plane · 瞄准 &amp; 门将</h2>
+        <div class="body" style="padding:9px 11px"><canvas id="goal"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="body" style="padding:10px 11px">
+          <div class="footbar">
+            <button class="foot on" id="footR" data-foot="R">右脚 Right</button>
+            <button class="foot" id="footL" data-foot="L">左脚 Left</button>
+            <span class="footnote" id="footnote"></span>
+          </div>
+          <div class="techs" id="techs"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Decision table · 同一落点，哪只脚哪种脚法</h2>
+        <div class="body" style="padding:5px 13px 9px">
+          <table id="table"></table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Telemetry</h2>
+        <div class="body" id="hud"></div>
+      </div>
+      <div class="card">
+        <h2>Physics parity · 与 Rust 引擎对拍</h2>
+        <div class="body" style="padding:7px 13px"><div id="testout">loading fixtures…</div></div>
+      </div>
+    </aside>
+  </main>
+</div>
+<script src="fixtures.js"></script>
+<script>
+'use strict';
+/* ============================================================
+   1. 物理：与 crates/ballistics 逐行对应（常量、RK4、阻力危机、马格努斯）
+   ============================================================ */
+const GRAV = 9.80665, RHO = 1.225, MASS = 0.43, RADIUS = 0.11;
+const AREA = Math.PI * RADIUS * RADIUS;
+const TAU = Math.PI * 2;
+const GOAL_W = 7.32, GOAL_H = 2.44;
+
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+const len = a => Math.hypot(a[0], a[1], a[2]);
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm3 = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, f) => a + (b - a) * f;
+const lerpV = (a, b, f) => [lerp(a[0], b[0], f), lerp(a[1], b[1], f), lerp(a[2], b[2], f)];
+
+function dragCd(v) { return 0.16 + 0.34 / (1 + Math.exp((v - 13.5) / 1.1)); }
+function liftCl(w, v) { return Math.min(0.66 * Math.abs(w) * RADIUS / Math.max(v, 1e-6), 0.33); }
+
+function accel(vel, axis, w) {
+  const speed = len(vel);
+  if (speed < 1e-9) return [0, 0, -GRAV];
+  const vh = mul(vel, 1 / speed);
+  const q = 0.5 * RHO * AREA;
+  const fd = q * dragCd(speed) * speed * speed;
+  const clv = liftCl(w, speed);
+  const sgn = w < 0 ? -1 : 1;
+  const cr = cross(axis, vh);
+  const fm = q * clv * speed * speed * sgn;
+  return [
+    (vh[0] * -fd + cr[0] * fm) / MASS,
+    (vh[1] * -fd + cr[1] * fm) / MASS,
+    (vh[2] * -fd + cr[2] * fm) / MASS - GRAV,
+  ];
+}
+
+/* RK4：与 Rust rk4() 完全同形——步内自转冻结在步首 */
+function rk4Step(p, v, axis, w, dt) {
+  const a1 = accel(v, axis, w);
+  const v2 = add(v, mul(a1, dt * 0.5));
+  const a2 = accel(v2, axis, w);
+  const v3 = add(v, mul(a2, dt * 0.5));
+  const a3 = accel(v3, axis, w);
+  const v4 = add(v, mul(a3, dt));
+  const a4 = accel(v4, axis, w);
+  const vn = add(v, mul(add(add(a1, mul(a2, 2)), add(mul(a3, 2), a4)), dt / 6));
+  const pn = add(p, mul(add(add(v, mul(v2, 2)), add(mul(v3, 2), v4)), dt / 6));
+  return [pn, vn];
+}
+
+function simulate(start, vel, axis, spin, opts = {}) {
+  const dt = opts.dt || 1e-3, maxT = opts.maxT || 4, sampleEvery = 0.01;
+  const tau = 8.0;
+  let p = start.slice(), v = vel.slice(), t = 0;
+  const samples = [{ t, pos: p.slice(), vel: v.slice() }];
+  let nextS = sampleEvery, crossing = null, groundT = null;
+  let guard = 0;
+  while (t < maxT && guard++ < 12000) {
+    const w = spin * Math.exp(-t / tau);
+    const [p2, v2] = rk4Step(p, v, axis, w, dt);
+    if (p[1] > 0 && p2[1] <= 0) {
+      const f = (p[1] - 0) / (p[1] - p2[1]);
+      crossing = { t: t + f * dt, pos: lerpV(p, p2, f), vel: lerpV(v, v2, f) };
+    }
+    if (p2[2] <= 0 && groundT === null) {
+      const den = p[2] - p2[2];
+      const f = Math.abs(den) > 1e-12 ? p[2] / den : 1;
+      groundT = t + clamp(f, 0, 1) * dt;
+    }
+    p = p2; v = v2; t += dt;
+    if (t >= nextS) { samples.push({ t, pos: p.slice(), vel: v.slice() }); nextS += sampleEvery; }
+    if (crossing) break;
+    if (opts.stopOnGround && groundT !== null) break;
+  }
+  return { samples, crossing, groundT };
+}
+
+/* 牛顿法：给定落点反解出脚方向（航向 h、仰角 e） */
+function direction(h, e) {
+  return [Math.sin(h) * Math.cos(e), -Math.cos(h) * Math.cos(e), Math.sin(e)];
+}
+
+function crossAt(start, h, e, speed, axis, spin, dt) {
+  const f = simulate(start, direction(h, e).map(x => x * speed), axis, spin,
+    { dt: dt || 2e-3, stopOnGround: false });
+  return f.crossing ? [f.crossing.pos[0], f.crossing.pos[2], f.crossing.t] : null;
+}
+
+function solve(start, aimX, aimZ, speed, axis, spin, dt) {
+  if (speed <= 1) return null;
+  const depth = Math.max(start[1], 0.1);
+  const dx = aimX - start[0];
+  const span = Math.hypot(dx, depth);
+  const h0 = Math.atan2(dx, depth);
+  const tEst = span / speed;
+  const e0 = Math.atan2((aimZ - start[2]) + 0.5 * GRAV * tEst * tEst, span);
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const r = newton(start, aimX, aimZ, speed, axis, spin, dt, h0, e0 + attempt * 0.20);
+    if (r) return r;
+  }
+  return null;
+}
+
+function newton(start, aimX, aimZ, speed, axis, spin, dt, h, e) {
+  let c = null;
+  for (let i = 0; i < 14; i++) {
+    c = crossAt(start, h, e, speed, axis, spin, dt);
+    if (!c) return null;
+    const rx = aimX - c[0], rz = aimZ - c[1];
+    if (Math.abs(rx) < 1e-3 && Math.abs(rz) < 1e-3) break;
+    const eps = 2e-4;
+    const ca = crossAt(start, h + eps, e, speed, axis, spin, dt);
+    const cb = crossAt(start, h, e + eps, speed, axis, spin, dt);
+    if (!ca || !cb) return null;
+    const a = (ca[0] - c[0]) / eps, b = (cb[0] - c[0]) / eps;
+    const cc = (ca[1] - c[1]) / eps, d = (cb[1] - c[1]) / eps;
+    const det = a * d - b * cc;
+    if (Math.abs(det) < 1e-9) return null;
+    let dh = (d * rx - b * rz) / det;
+    let de = (-cc * rx + a * rz) / det;
+    dh = clamp(dh, -0.12, 0.12); de = clamp(de, -0.12, 0.12);
+    h += dh; e += de;
+    if (Math.abs(dh) < 1e-9 && Math.abs(de) < 1e-9) break;
+  }
+  c = crossAt(start, h, e, speed, axis, spin, dt);
+  if (!c) return null;
+  if (Math.hypot(c[0] - aimX, c[1] - aimZ) > 0.02) return null;
+  return { h, e, vel: direction(h, e).map(x => x * speed) };
+}
+
+/* ============================================================
+   2. 门将：与 crates/keeper 对应
+   ============================================================ */
+const GK = { reaction: 0.20, commitLead: 0.30, diveSpeed: 3.4, maxDive: 2.4, arm: 0.55, glove: 0.50, sigma: 0.22 };
+
+function sampleAt(flight, t) {
+  const s = flight.samples;
+  if (t <= s[0].t) return s[0];
+  for (let i = 1; i < s.length; i++) {
+    if (t <= s[i].t) {
+      const f = (t - s[i - 1].t) / Math.max(1e-9, s[i].t - s[i - 1].t);
+      return { t, pos: lerpV(s[i - 1].pos, s[i].pos, f), vel: lerpV(s[i - 1].vel, s[i].vel, f) };
+    }
+  }
+  return s[s.length - 1];
+}
+
+/* 门将的"经验模型"：看到球态后按无自转动力学外推，于是他读不出弧线 */
+function projectNoSpin(sample) {
+  let p = sample.pos.slice(), v = sample.vel.slice(), t = 0;
+  const dt = 2e-3;
+  while (t < 4 && p[1] > 0) {
+    const [p2] = rk4Step(p, v, [0, 0, 1], 0, dt);
+    if (p[1] > 0 && p2[1] <= 0) {
+      const f = p[1] / (p[1] - p2[1]);
+      return lerpV(p, p2, f);
+    }
+    p = p2; t += dt;
+  }
+  return null;
+}
+
+function aimpoint(flight) {
+  const c = flight.crossing;
+  if (!c) return null;
+  const tObs = Math.max(c.t - GK.commitLead, 0);
+  const s = sampleAt(flight, tObs);
+  const pred = projectNoSpin(s);
+  if (!pred) return null;
+  return { x: c.pos[0], z: c.pos[2], t: c.t, predX: pred[0], predZ: pred[2] };
+}
+
+function saveProbability(gkX, a) {
+  const tm = Math.max(0, a.t - GK.reaction);
+  const reach = Math.min(GK.diveSpeed * tm, GK.maxDive) + GK.arm;
+  const handX = gkX + clamp(a.x - gkX, -reach, reach);
+  const zHi = 1.05 + 1.25 * Math.min(1, tm / 0.55);
+  const dz = Math.max(0, a.z - zHi);
+  const d = Math.hypot(a.x - handX, dz);
+  return { p: 1 / (1 + Math.exp((d - GK.glove) / GK.sigma)), handX, zHi };
+}
+
+/* 15 点 Simpson 积分：执行噪声 σx=0.045d, σz=0.035d */
+function onTarget(aimX, aimZ, dist) {
+  const sx = 0.045 * dist, sz = 0.035 * dist;
+  const N = 15, A = 3.5, h = 2 * A / (N - 1);
+  const gw = new Array(N); let sw = 0;
+  for (let i = 0; i < N; i++) {
+    const u = -A + i * h;
+    const simp = (i === 0 || i === N - 1) ? 1 : (i % 2 === 1 ? 4 : 2);
+    gw[i] = simp * Math.exp(-0.5 * u * u) * h / 3;
+    sw += gw[i];
+  }
+  let acc = 0;
+  for (let i = 0; i < N; i++) {
+    const x = aimX + sx * (-A + i * h);
+    if (Math.abs(x) > GOAL_W / 2) continue;
+    for (let j = 0; j < N; j++) {
+      const z = aimZ + sz * (-A + j * h);
+      if (z < 0 || z > GOAL_H) continue;
+      acc += gw[i] * gw[j];
+    }
+  }
+  return acc / (sw * sw);
+}
+
+function xgAt(start, aimX, aimZ, speed, spin, gkX) {
+  const axis = [0, 0, 1];
+  const sol = solve(start, aimX, aimZ, speed, axis, spin, 2e-3);
+  if (!sol) return null;
+  const f = simulate(start, sol.vel, axis, spin, { dt: 2e-3, stopOnGround: false });
+  const ap = aimpoint(f);
+  if (!ap) return null;
+  const { p } = saveProbability(gkX, ap);
+  const dist = Math.hypot(start[0], start[1]);
+  return { xg: onTarget(aimX, aimZ, dist) * (1 - p), p, ap, sol, flight: f };
+}
+
+/* ============================================================
+   3. 状态：脚法 × 左右脚
+   ============================================================
+   自转一律 rad/s（界面写 rev/s，×TAU 换算）。
+   符号约定：+ω_z 让球向 +x 弯，而 +x 是**射手视角的左侧**。
+   所以：右脚内脚背（跨步从右往左扫球）→ 球向射手右侧弯 → ω_z < 0。
+   左脚是镜像。 */
+const FEET = { R: { zh: '右脚', sign: -1 }, L: { zh: '左脚', sign: +1 } };
+
+const TECHS = [
+  { id: 'power',   name: 'Power drive',  zh: '大力抽射', speed: 33, rev: 0,   color: '#ffd166', kind: 'lace' },
+  { id: 'inside',  name: 'Inside curl',  zh: '内脚背',   speed: 26, rev: 9,   color: '#4cc9f0', kind: 'in' },
+  { id: 'outside', name: 'Outside curl', zh: '外脚背',   speed: 27, rev: 8,   color: '#f72585', kind: 'out' },
+  { id: 'low',     name: 'Low driven',   zh: '贴地斩',   speed: 30, rev: 3,   color: '#2ee6a8', kind: 'in' },
+  { id: 'chip',    name: 'Chip',         zh: '挑射',     speed: 20, rev: 2,   color: '#c8a2ff', kind: 'in' },
+  { id: 'knuckle', name: 'Knuckleball',  zh: '电梯球',   speed: 31, rev: 0.4, color: '#ff9f6e', kind: 'knuckle' },
+];
+
+/* 技术 × 脚 → rad/s；正的 rev 表示"该脚法本来要多少转" */
+function spinFor(tech, footKey) {
+  const s = FEET[footKey].sign;
+  const r = tech.rev * TAU;
+  if (tech.kind === 'lace') return 0;
+  if (tech.kind === 'knuckle') return 0.35 * TAU;
+  if (tech.kind === 'out') return -s * r;
+  return s * r;
+}
+
+/* ω_z<0 → 向射手右侧（-x）弯；ω_z>0 → 向左侧（+x）弯 */
+function curveWord(spin) {
+  if (Math.abs(spin) < 1e-6) return '无旋';
+  return spin < 0 ? '向右弯' : '向左弯';
+}
+
+const state = {
+  shooter: [0, 20, 0.11],
+  aim: [3.10, 1.12],
+  gkX: 0,
+  tech: 0,
+  foot: 'R',
+  phase: 'aim',        // aim | fly | done
+  t: 0,
+  shot: null,
+  seed: (Date.now() >>> 0),
+  table: [],
+};
+
+function rng() {
+  state.seed |= 0; state.seed = (state.seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(state.seed ^ (state.seed >>> 15), 1 | state.seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+/* ============================================================
+   4. 3D 相机与投影
+   ============================================================ */
+const sceneC = document.getElementById('scene');
+const sctx = sceneC.getContext('2d');
+const SW = 940, SH = 700;
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+
+function fitCanvas(c, w, h) {
+  c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+  c.style.aspectRatio = w + ' / ' + h;
+}
+
+const cam = { az: 0.25, el: 0.175, dist: 24.6, target: [0, 7.5, 1.2], fov: 1.15 };
+
+/* 按射手距离自动取景：眼位放在射手后方 9 m、高 5.5 m，
+   这样画面上同时有射手（底边）和球门（上中），FOV 66° 是"电视机位"的感觉。 */
+function autoCam() {
+  const ys = state.shooter[1];
+  const ty = Math.min(9, Math.max(3.5, ys * 0.34));
+  cam.target = [state.shooter[0] * 0.25, ty, 1.2];
+  cam.az = 0.25;
+  cam.el = ys > 16 ? 0.175 : 0.24;
+  const eyeY = ys + 9;
+  cam.dist = (eyeY - ty) / (Math.cos(cam.az) * Math.cos(cam.el));
+}
+const CAM0 = JSON.parse(JSON.stringify(cam));
+let CAM = null;
+
+function camEye() {
+  const ce = Math.cos(cam.el), se = Math.sin(cam.el);
+  return [
+    cam.target[0] + cam.dist * Math.sin(cam.az) * ce,
+    cam.target[1] + cam.dist * Math.cos(cam.az) * ce,
+    cam.target[2] + cam.dist * se,
+  ];
+}
+function buildCam() {
+  const E = camEye();
+  const F = norm3(sub(cam.target, E));
+  const R = norm3(cross([0, 0, 1], F));
+  const U = cross(F, R);
+  CAM = { E, F, R, U, focal: (SH * 0.5) / Math.tan(cam.fov / 2) };
+}
+/* 世界点 → 屏幕；返回 {x,y,d(深度),s(每米像素)} */
+function proj(p) {
+  const d = sub(p, CAM.E);
+  const vz = dot(d, CAM.F);
+  if (vz < 0.6) return null;
+  const f = CAM.focal / vz;
+  return { x: SW / 2 + dot(d, CAM.R) * f, y: SH / 2 - dot(d, CAM.U) * f, d: vz, s: f };
+}
+/* 屏幕点 → 地面(y=?) 的射线求交：返回世界坐标 */
+function unproject(px, py, groundZ) {
+  const fx = (px - SW / 2), fy = (SH / 2 - py);
+  const dir = norm3(add(CAM.F, add(mul(CAM.R, fx / CAM.focal), mul(CAM.U, fy / CAM.focal))));
+  if (Math.abs(dir[2]) < 1e-6) return null;
+  const t = (groundZ - CAM.E[2]) / dir[2];
+  if (t <= 0) return null;
+  return add(CAM.E, mul(dir, t));
+}
+
+/* —— 基本图元 —— */
+function line3(a, b, color, widthM, dash) {
+  const pa = proj(a), pb = proj(b);
+  if (!pa || !pb) return;
+  const w = Math.max(0.7, widthM * (pa.s + pb.s) * 0.5);
+  sctx.save();
+  sctx.strokeStyle = color;
+  sctx.lineWidth = w;
+  sctx.lineCap = 'round';
+  if (dash) sctx.setLineDash(dash);
+  sctx.beginPath(); sctx.moveTo(pa.x, pa.y); sctx.lineTo(pb.x, pb.y); sctx.stroke();
+  sctx.restore();
+}
+function path3(pts) {
+  sctx.beginPath();
+  let started = false;
+  for (const p of pts) {
+    const q = proj(p);
+    if (!q) { started = false; continue; }
+    if (!started) { sctx.moveTo(q.x, q.y); started = true; } else sctx.lineTo(q.x, q.y);
+  }
+}
+function quad3(pts, fill) {
+  const ps = pts.map(proj);
+  if (ps.some(p => !p)) return;
+  sctx.beginPath();
+  sctx.moveTo(ps[0].x, ps[0].y);
+  for (let i = 1; i < ps.length; i++) sctx.lineTo(ps[i].x, ps[i].y);
+  sctx.closePath();
+  sctx.fillStyle = fill; sctx.fill();
+}
+function disk3(c, rM, fill) {
+  const p = proj(c);
+  if (!p) return;
+  sctx.beginPath();
+  sctx.arc(p.x, p.y, Math.max(1, rM * p.s), 0, TAU);
+  sctx.fillStyle = fill; sctx.fill();
+}
+function sphere3(c, rM, c1, c2) {
+  const p = proj(c);
+  if (!p) return;
+  const r = Math.max(1.2, rM * p.s);
+  const g = sctx.createRadialGradient(p.x - r * 0.35, p.y - r * 0.4, r * 0.1, p.x, p.y, r);
+  g.addColorStop(0, c1); g.addColorStop(1, c2);
+  sctx.beginPath(); sctx.arc(p.x, p.y, r, 0, TAU);
+  sctx.fillStyle = g; sctx.fill();
+}
+
+/* ============================================================
+   5. 场景
+   ============================================================ */
+function drawGround() {
+  const g = sctx.createLinearGradient(0, 0, 0, SH);
+  g.addColorStop(0, '#0a1512'); g.addColorStop(0.55, '#0d1b15'); g.addColorStop(1, '#0b1712');
+  sctx.fillStyle = g; sctx.fillRect(0, 0, SW, SH);
+
+  // 草坪条纹（沿 y 方向每 5 m 一条，垂直于射门方向）
+  for (let y = -14; y < 74; y += 5) {
+    const fill = (Math.round((y + 14) / 5) % 2)
+      ? 'rgba(26,54,38,0.55)' : 'rgba(20,43,31,0.55)';
+    quad3([[-60, y, 0], [60, y, 0], [60, y + 5, 0], [-60, y + 5, 0]], fill);
+  }
+
+  const ln = 'rgba(186,222,204,0.62)';
+  // 球门线 / 边线
+  line3([-34, 0, 0], [34, 0, 0], ln, 0.13);
+  line3([-34, 0, 0], [-34, 34, 0], ln, 0.13);
+  line3([34, 0, 0], [34, 34, 0], ln, 0.13);
+  // 禁区 16.5 × 40.32
+  line3([-20.16, 0, 0], [-20.16, 16.5, 0], ln, 0.13);
+  line3([20.16, 0, 0], [20.16, 16.5, 0], ln, 0.13);
+  line3([-20.16, 16.5, 0], [20.16, 16.5, 0], ln, 0.13);
+  // 小禁区 5.5 × 18.32
+  line3([-9.16, 0, 0], [-9.16, 5.5, 0], ln, 0.13);
+  line3([9.16, 0, 0], [9.16, 5.5, 0], ln, 0.13);
+  line3([-9.16, 5.5, 0], [9.16, 5.5, 0], ln, 0.13);
+  // 点球点
+  disk3([0, 11, 0.02], 0.12, 'rgba(176,214,196,0.6)');
+  // 罚球弧（r=9.15，圆点在 (0,11)，只画 y>16.5 的那段）
+  const arc = [];
+  for (let a = 37; a <= 143; a += 2) {
+    const th = a * Math.PI / 180;
+    arc.push([9.15 * Math.cos(th), 11 + 9.15 * Math.sin(th), 0]);
+  }
+  path3(arc);
+  sctx.strokeStyle = ln; sctx.lineWidth = Math.max(0.7, 0.13 * proj([0, 11, 0]).s); sctx.stroke();
+}
+
+function drawGoal3D() {
+  const W = GOAL_W / 2, H = GOAL_H, D = 1.9;
+  const net = 'rgba(150,200,180,0.20)';
+  // 后网
+  for (let i = 0; i <= 14; i++) {
+    const x = -W + 2 * W * i / 14;
+    line3([x, 0, H], [x, -D, H * 0.93], net, 0.015);
+    line3([x, -D, 0.02], [x, -D, H * 0.93], net, 0.015);
+  }
+  for (let j = 0; j <= 6; j++) {
+    const z = H * 0.93 * j / 6;
+    line3([-W, -D, z], [W, -D, z], net, 0.015);
+    line3([-W, 0, z], [-W, -D, z], net, 0.015);
+    line3([W, 0, z], [W, -D, z], net, 0.015);
+  }
+  // 网顶
+  for (let i = 0; i <= 6; i++) {
+    const x = -W + 2 * W * i / 6;
+    line3([x, 0, H], [x, -D, H * 0.93], 'rgba(150,200,180,0.12)', 0.012);
+  }
+  // 门框
+  // 球门后的广告牌/看台，给远处一个暗背景，避免"球场浮在虚空里"
+  quad3([[-44, -11, 0], [44, -11, 0], [44, -11, 7.0], [-44, -11, 7.0]], '#0a1119');
+  line3([-44, -11, 7.0], [44, -11, 7.0], 'rgba(120,160,150,0.18)', 0.05);
+  for (let i = -4; i <= 4; i++) {
+    const x = i * 9;
+    quad3([[x - 3.4, -11.05, 0.35], [x + 3.4, -11.05, 0.35], [x + 3.4, -11.05, 1.15], [x - 3.4, -11.05, 1.15]],
+      'rgba(40,60,80,0.5)');
+  }
+  // 球门区柔光
+  const gp = proj([0, 0, 1.2]);
+  if (gp) {
+    const gg = sctx.createRadialGradient(gp.x, gp.y, 6, gp.x, gp.y, 210);
+    gg.addColorStop(0, 'rgba(150,220,190,0.10)');
+    gg.addColorStop(1, 'rgba(150,220,190,0)');
+    sctx.fillStyle = gg; sctx.fillRect(0, 0, SW, SH);
+  }
+  line3([-W, 0, 0], [-W, 0, H], '#f2f7fc', 0.16);
+  line3([W, 0, 0], [W, 0, H], '#f2f7fc', 0.16);
+  line3([-W, 0, H], [W, 0, H], '#f2f7fc', 0.16);
+}
+
+/* 轨迹：由远到近画，宽度随深度变化 */
+function drawTrail() {
+  const s = state.shot;
+  if (!s) return;
+  const col = s.tech.color;
+  const segs = [];
+  const pts = s.flight.samples;
+  for (let i = 1; i < pts.length; i++) {
+    if (pts[i].t > state.t + 1e-9) break;
+    const a = proj(pts[i - 1].pos), b = proj(pts[i].pos);
+    if (!a || !b) continue;
+    segs.push({ a, b, d: (a.d + b.d) / 2 });
+  }
+  segs.sort((u, v) => v.d - u.d);
+  sctx.save();
+  sctx.lineJoin = 'round'; sctx.lineCap = 'round';
+  for (const g of segs) {
+    const f = clamp(1 - (g.d - 12) / 46, 0.35, 1);
+    sctx.strokeStyle = col;
+    sctx.globalAlpha = 0.28 + 0.62 * f;
+    sctx.lineWidth = Math.max(1, 0.075 * (g.a.s + g.b.s) * 0.5);
+    sctx.beginPath(); sctx.moveTo(g.a.x, g.a.y); sctx.lineTo(g.b.x, g.b.y); sctx.stroke();
+  }
+  // 无自转对照
+  if (s.ghost) {
+    sctx.setLineDash([6, 6]);
+    sctx.strokeStyle = 'rgba(232,238,246,0.28)';
+    sctx.lineWidth = 1.2;
+    const gp = s.ghost.samples.filter(p => p.t <= state.t + 1e-9);
+    path3(gp.map(p => p.pos));
+    sctx.stroke();
+  }
+  sctx.restore();
+}
+
+function keeperDive(t) {
+  const s = state.shot;
+  if (!s || !s.ap) return null;
+  const a = s.ap;
+  const tm = t - GK.reaction;
+  if (tm <= 0) return null;
+  const sp = saveProbability(state.gkX, a);
+  const frac = clamp(tm / Math.max(0.1, a.t - GK.reaction), 0, 1);
+  return { handX: sp.handX, zHi: sp.zHi, frac, predX: a.predX, predZ: a.predZ };
+}
+
+function drawKeeper3D() {
+  const dive = state.phase === 'aim' ? null : keeperDive(state.t);
+  const bx = state.gkX;
+  const hipY = 0.55, shoulderZ = 1.42, hipZ = 0.92;
+  const lean = dive ? dive.frac : 0;
+  const handX = dive ? lerp(bx, dive.handX, Math.min(1, lean * 1.15)) : bx;
+  const jumpZ = dive ? 0.22 * Math.sin(Math.PI * Math.min(1, lean)) * Math.min(1, (dive.zHi - 1.05) / 0.6) : 0;
+  const hipX = lerp(bx, handX, 0.55);
+
+  const footY = hipY, feet = [[hipX - 0.26, footY, 0.03], [hipX + 0.26, footY, 0.03]];
+  const hip = [hipX, hipY, hipZ + jumpZ];
+  const sh = [lerp(bx, handX, 0.35), hipY, shoulderZ + jumpZ * 1.15];
+  const head = [lerp(bx, handX, 0.3), hipY, shoulderZ + 0.26 + jumpZ * 1.2];
+
+  const skin = '#dfe7ef', dark = '#b9c6d4';
+  // 影子
+  disk3([hipX, hipY + 0.1, 0.015], 0.55, 'rgba(0,0,0,0.30)');
+  // 腿
+  line3(hip, feet[0], dark, 0.11);
+  line3(hip, feet[1], dark, 0.11);
+  // 躯干
+  line3(hip, sh, skin, 0.26);
+  disk3(sh, 0.17, skin);
+  // 头
+  sphere3(head, 0.115, '#f2f6fa', '#9fb0c2');
+  // 手臂：扑救时一只手伸向预测点
+  const armZ = dive ? clamp(dive.zHi, 1.0, 2.35) : shoulderZ - 0.12;
+  const hand = [handX, hipY + 0.05, armZ];
+  line3(sh, hand, skin, 0.10);
+  const off = [lerp(sh[0], hand[0], 0.45) - 0.16, hipY, lerp(sh[2], hand[2], 0.5)];
+  line3(sh, off, dark, 0.085);
+  // 手套
+  if (dive) sphere3(hand, 0.09, '#ffd166', '#c89a2e');
+}
+
+function drawBall() {
+  let pos = null, spinVis = 0;
+  if (state.phase === 'aim' || !state.shot) pos = [state.shooter[0], state.shooter[1], 0.11];
+  else { pos = sampleAt(state.shot.flight, state.t).pos; spinVis = state.shot.spin * state.t; }
+  const p = proj(pos);
+  if (!p) return;
+  const sh = proj([pos[0], pos[1], 0.012]);
+  if (sh && pos[2] > 0.05) {
+    const r = Math.max(1, RADIUS * sh.s * (1 + pos[2] * 0.15));
+    sctx.beginPath();
+    sctx.ellipse(sh.x, sh.y, r * 1.35, r * 0.5, 0, 0, TAU);
+    sctx.fillStyle = 'rgba(0,0,0,' + clamp(0.38 - pos[2] * 0.02, 0.05, 0.38) + ')';
+    sctx.fill();
+  }
+  sphere3(pos, RADIUS, '#ffffff', '#8fa2b4');
+  // 一点自转标记
+  if (Math.abs(spinVis) > 0.01) {
+    const r = Math.max(1.4, RADIUS * p.s);
+    sctx.save();
+    sctx.translate(p.x, p.y);
+    sctx.rotate(spinVis * 0.4);
+    sctx.globalAlpha = 0.35;
+    sctx.beginPath(); sctx.arc(-r * 0.3, 0, r * 0.28, 0, TAU); sctx.fillStyle = '#4a5a6a'; sctx.fill();
+    sctx.beginPath(); sctx.arc(r * 0.32, r * 0.12, r * 0.22, 0, TAU); sctx.fill();
+    sctx.restore();
+  }
+}
+
+function drawMarkers() {
+  // 门线上的瞄准点
+  const aimP = proj([state.aim[0], 0.02, state.aim[1]]);
+  if (aimP) {
+    const r = Math.max(5, 0.26 * aimP.s);
+    sctx.save();
+    sctx.strokeStyle = '#ffd166'; sctx.lineWidth = 1.6;
+    sctx.beginPath(); sctx.arc(aimP.x, aimP.y, r, 0, TAU); sctx.stroke();
+    sctx.beginPath();
+    sctx.moveTo(aimP.x - r * 1.6, aimP.y); sctx.lineTo(aimP.x - r * 0.5, aimP.y);
+    sctx.moveTo(aimP.x + r * 0.5, aimP.y); sctx.lineTo(aimP.x + r * 1.6, aimP.y);
+    sctx.moveTo(aimP.x, aimP.y - r * 1.6); sctx.lineTo(aimP.x, aimP.y - r * 0.5);
+    sctx.moveTo(aimP.x, aimP.y + r * 0.5); sctx.lineTo(aimP.x, aimP.y + r * 1.6);
+    sctx.stroke();
+    sctx.restore();
+  }
+  // 赛后落点/预判
+  const s = state.shot;
+  if (s && s.ap && state.phase !== 'aim') {
+    const c = proj([s.ap.x, 0.02, s.ap.z]);
+    if (c) {
+      sctx.save();
+      sctx.fillStyle = s.tech.color;
+      sctx.beginPath(); sctx.arc(c.x, c.y, Math.max(3, 0.16 * c.s), 0, TAU); sctx.fill();
+      sctx.strokeStyle = 'rgba(255,255,255,0.5)'; sctx.lineWidth = 1;
+      sctx.beginPath(); sctx.arc(c.x, c.y, Math.max(6, 0.36 * c.s), 0, TAU); sctx.stroke();
+      sctx.restore();
+    }
+    const q = proj([s.ap.predX, 0.02, s.ap.predZ]);
+    if (q) {
+      sctx.save();
+      sctx.strokeStyle = 'rgba(232,238,246,0.45)'; sctx.lineWidth = 1.2;
+      sctx.setLineDash([3, 3]);
+      sctx.beginPath(); sctx.arc(q.x, q.y, Math.max(5, 0.3 * q.s), 0, TAU); sctx.stroke();
+      sctx.restore();
+    }
+  }
+}
+
+function drawShooter() {
+  const [sx, sy] = [state.shooter[0], state.shooter[1]];
+  const shirt = TECHS[state.tech].color;
+  // 影子
+  disk3([sx, sy, 0.015], 0.42, 'rgba(0,0,0,0.32)');
+  // 站姿：脚、髋、肩、头
+  const knee = [[sx - 0.28, sy + 0.10, 0.44], [sx + 0.26, sy - 0.14, 0.44]];
+  const feet = [[sx - 0.30, sy + 0.26, 0.05], [sx + 0.30, sy - 0.30, 0.05]];
+  const hip = [sx, sy, 0.92], sh = [sx, sy, 1.44], head = [sx, sy, 1.70];
+  line3(hip, knee[0], '#8a93a0', 0.10); line3(knee[0], feet[0], '#8a93a0', 0.09);
+  line3(hip, knee[1], '#8a93a0', 0.10); line3(knee[1], feet[1], '#8a93a0', 0.09);
+  line3(hip, sh, shirt, 0.24);
+  line3(sh, [sx + 0.34, sy - 0.10, 1.30], shirt, 0.09);
+  line3(sh, [sx - 0.34, sy + 0.06, 1.24], shirt, 0.09);
+  sphere3(head, 0.105, '#f2f6fa', '#9fb0c2');
+  // 脚下高亮环（提示可拖动）
+  const p = proj([sx, sy, 0.02]);
+  if (p && state.phase === 'aim') {
+    sctx.save();
+    sctx.strokeStyle = 'rgba(255,209,102,0.55)'; sctx.lineWidth = 1.4;
+    sctx.beginPath(); sctx.ellipse(p.x, p.y, Math.max(6, 0.6 * p.s), Math.max(2.5, 0.24 * p.s), 0, 0, TAU);
+    sctx.stroke(); sctx.restore();
+  }
+}
+
+function drawOverlay() {
+  sctx.save();
+  sctx.font = '11.5px ui-monospace,monospace';
+  sctx.fillStyle = 'rgba(143,163,184,0.75)';
+  sctx.textAlign = 'left';
+  sctx.fillText('drag · orbit     wheel · zoom     double-click · reset', 14, SH - 12);
+  // 比例尺：10 m
+  const a = proj([0, state.shooter[1], 0.01]), b = proj([10, state.shooter[1], 0.01]);
+  if (a && b) {
+    const len10 = Math.hypot(a.x - b.x, a.y - b.y);
+    sctx.strokeStyle = 'rgba(143,163,184,0.55)'; sctx.lineWidth = 1;
+    sctx.beginPath();
+    sctx.moveTo(SW - 30 - len10, SH - 44); sctx.lineTo(SW - 30, SH - 44);
+    sctx.moveTo(SW - 30 - len10, SH - 48); sctx.lineTo(SW - 30 - len10, SH - 40);
+    sctx.moveTo(SW - 30, SH - 48); sctx.lineTo(SW - 30, SH - 40);
+    sctx.stroke();
+    sctx.fillStyle = 'rgba(143,163,184,0.7)';
+    sctx.textAlign = 'right';
+    sctx.fillText('10 m', SW - 30, SH - 50);
+  }
+  sctx.restore();
+}
+
+function drawScene() {
+  sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  sctx.clearRect(0, 0, SW, SH);
+  buildCam();
+  drawGround();
+  drawGoal3D();
+  drawTrail();
+  drawKeeper3D();
+  drawBall();
+  drawShooter();
+  drawMarkers();
+  drawOverlay();
+}
+
+/* ============================================================
+   6. 球门面板（精确瞄准）
+   ============================================================ */
+const goalC = document.getElementById('goal');
+const gctx = goalC.getContext('2d');
+const GOAL_W_PX = 404, GOAL_H_PX = 132;
+fitCanvas(goalC, GOAL_W_PX, GOAL_H_PX);
+
+const GVIEW = { xmin: -5.4, xmax: 5.4, zmin: -0.4, zmax: 3.1 };
+const gScale = Math.min(GOAL_W_PX / (GVIEW.xmax - GVIEW.xmin), GOAL_H_PX / (GVIEW.zmax - GVIEW.zmin));
+const gOx = (GOAL_W_PX - (GVIEW.xmax - GVIEW.xmin) * gScale) / 2;
+const gOy = (GOAL_H_PX - (GVIEW.zmax - GVIEW.zmin) * gScale) / 2;
+const gx = x => gOx + (x - GVIEW.xmin) * gScale;
+const gz = z => gOy + (GVIEW.zmax - z) * gScale;
+
+function drawGoalPanel() {
+  gctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  gctx.clearRect(0, 0, GOAL_W_PX, GOAL_H_PX);
+  const W = GOAL_W / 2;
+  const L = gx(-W), R = gx(W), T = gz(GOAL_H), B = gz(0);
+  gctx.fillStyle = '#0a1218';
+  gctx.fillRect(0, 0, GOAL_W_PX, GOAL_H_PX);
+  // 网格
+  gctx.strokeStyle = 'rgba(80,110,140,0.20)'; gctx.lineWidth = 1;
+  for (let x = -5; x <= 5; x += 0.5) {
+    gctx.beginPath(); gctx.moveTo(gx(x), gz(3.1)); gctx.lineTo(gx(x), gz(-0.4)); gctx.stroke();
+  }
+  for (let z = 0; z <= 3.05; z += 0.5) {
+    gctx.beginPath(); gctx.moveTo(gx(-5.4), gz(z)); gctx.lineTo(gx(5.4), gz(z)); gctx.stroke();
+  }
+  // 门框
+  gctx.strokeStyle = '#e6eef7'; gctx.lineWidth = 3;
+  gctx.strokeRect(L, T, R - L, B - T);
+  // 门将
+  const kx = gx(state.gkX), kz = gz(0.95);
+  gctx.fillStyle = '#e8eef6';
+  gctx.beginPath(); gctx.arc(kx, kz - 12, 4, 0, TAU); gctx.fill();
+  gctx.fillRect(kx - 4, kz - 9, 8, 16);
+  // 瞄准点
+  const axp = gx(state.aim[0]), azp = gz(state.aim[1]);
+  gctx.strokeStyle = '#ffd166'; gctx.lineWidth = 1.4;
+  gctx.beginPath(); gctx.arc(axp, azp, 7, 0, TAU); gctx.stroke();
+  gctx.beginPath();
+  gctx.moveTo(axp - 12, azp); gctx.lineTo(axp - 4, azp);
+  gctx.moveTo(axp + 4, azp); gctx.lineTo(axp + 12, azp);
+  gctx.moveTo(axp, azp - 12); gctx.lineTo(axp, azp - 4);
+  gctx.moveTo(axp, azp + 4); gctx.lineTo(axp, azp + 12);
+  gctx.stroke();
+  // 赛后标记
+  const s = state.shot;
+  if (s && s.ap && state.phase !== 'aim') {
+    gctx.strokeStyle = 'rgba(232,238,246,0.5)'; gctx.lineWidth = 1.2; gctx.setLineDash([3, 3]);
+    gctx.beginPath(); gctx.arc(gx(s.ap.predX), gz(s.ap.predZ), 6, 0, TAU); gctx.stroke();
+    gctx.setLineDash([]);
+    gctx.fillStyle = s.tech.color;
+    gctx.beginPath(); gctx.arc(gx(s.ap.x), gz(s.ap.z), 4.5, 0, TAU); gctx.fill();
+  }
+  // 文字
+  gctx.fillStyle = 'rgba(143,163,184,0.8)'; gctx.font = '10px ui-monospace,monospace'; gctx.textAlign = 'center';
+  gctx.fillText('7.32 × 2.44 m', (L + R) / 2, B + 14);
+  gctx.textAlign = 'left'; gctx.fillText('LEFT', L + 4, T - 5);
+  gctx.textAlign = 'right'; gctx.fillText('RIGHT', R - 4, T - 5);
+}
+
+function goalPointerToWorld(ev) {
+  const r = goalC.getBoundingClientRect();
+  const px = (ev.clientX - r.left) * (GOAL_W_PX / r.width);
+  const py = (ev.clientY - r.top) * (GOAL_H_PX / r.height);
+  const x = (px - gOx) / gScale + GVIEW.xmin;
+  const z = GVIEW.zmax - (py - gOy) / gScale;
+  return [clamp(x, -5.3, 5.3), clamp(z, -0.35, 3.05)];
+}
+
+/* ============================================================
+   7. 交互
+   ============================================================ */
+goalC.addEventListener('mousemove', ev => {
+  if (state.phase !== 'aim') return;
+  state.aim = goalPointerToWorld(ev);
+  scheduleTable();
+});
+goalC.addEventListener('click', () => { if (state.phase === 'aim') shoot(); });
+
+let orbit = null, dragShooter = false;
+sceneC.addEventListener('mousedown', ev => {
+  const r = sceneC.getBoundingClientRect();
+  const px = (ev.clientX - r.left) * (SW / r.width);
+  const py = (ev.clientY - r.top) * (SH / r.height);
+  buildCam();
+  const sp = proj([state.shooter[0], state.shooter[1], 0.06]);
+  if (state.phase === 'aim' && sp && Math.hypot(px - sp.x, py - sp.y) < 26) {
+    dragShooter = true; return;
+  }
+  orbit = { x: ev.clientX, y: ev.clientY, az: cam.az, el: cam.el };
+});
+window.addEventListener('mousemove', ev => {
+  if (orbit) {
+    cam.az = orbit.az + (ev.clientX - orbit.x) * 0.006;
+    cam.el = clamp(orbit.el + (ev.clientY - orbit.y) * 0.004, 0.02, 1.2);
+  }
+});
+window.addEventListener('mouseup', () => {
+  if (dragShooter) autoCam();
+  orbit = null; dragShooter = false;
+});
+sceneC.addEventListener('mousemove', ev => {
+  if (!dragShooter) return;
+  const r = sceneC.getBoundingClientRect();
+  const px = (ev.clientX - r.left) * (SW / r.width);
+  const py = (ev.clientY - r.top) * (SH / r.height);
+  buildCam();
+  const w = unproject(px, py, 0);
+  if (!w) return;
+  state.shooter = [clamp(w[0], -22, 22), clamp(w[1], 2.5, 48), 0.11];
+  scheduleTable();
+});
+sceneC.addEventListener('wheel', ev => {
+  ev.preventDefault();
+  cam.dist = clamp(cam.dist * (1 + Math.sign(ev.deltaY) * 0.08), 10, 70);
+}, { passive: false });
+sceneC.addEventListener('dblclick', () => autoCam());
+
+window.addEventListener('keydown', ev => {
+  if (ev.key >= '1' && ev.key <= '6') {
+    state.tech = +ev.key - 1; renderTechs(); scheduleTable();
+  } else if (ev.key === 'q' || ev.key === 'Q') {
+    state.foot = state.foot === 'R' ? 'L' : 'R'; renderFeet(); renderTechs(); scheduleTable();
+  } else if (ev.key === ' ') {
+    ev.preventDefault();
+    if (state.phase === 'aim') shoot(); else resetShot();
+  } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+    state.gkX = clamp(state.gkX + (ev.key === 'ArrowLeft' ? -0.25 : 0.25), -3.2, 3.2);
+    scheduleTable();
+  } else if (ev.key === 'r' || ev.key === 'R') {
+    resetShot();
+  }
+});
+
+/* ============================================================
+   8. 射门与动画
+   ============================================================ */
+function shoot() {
+  const tech = TECHS[state.tech];
+  const axis = [0, 0, 1];
+  const spin = spinFor(tech, state.foot);
+  const sol = solve(state.shooter, state.aim[0], state.aim[1], tech.speed, axis, spin, 1e-3);
+  if (!sol) { flashHint('unreachable: ' + tech.name + ' · ' + FEET[state.foot].zh); return; }
+
+  const flight = simulate(state.shooter, sol.vel, axis, spin, { dt: 1e-3, stopOnGround: true });
+  const ap = aimpoint(flight);
+  const dist3 = Math.hypot(Math.hypot(state.shooter[0], state.shooter[1]), 0.11);
+  const onT = onTarget(state.aim[0], state.aim[1], dist3);
+  const sp = ap ? saveProbability(state.gkX, ap) : { p: 0 };
+  const xg = onT * (1 - sp.p);
+
+  let out;
+  const r1 = rng(), r2 = rng();
+  if (!flight.crossing) out = 'MISS';
+  else if (r1 > onT) out = 'MISS';
+  else if (r2 < sp.p) out = 'SAVED';
+  else out = 'GOAL';
+
+  const ghost = simulate(state.shooter, sol.vel, axis, 0, { dt: 1e-3, stopOnGround: true });
+  const off = (flight.crossing && ghost.crossing)
+    ? Math.hypot(flight.crossing.pos[0] - ghost.crossing.pos[0], flight.crossing.pos[1] - ghost.crossing.pos[1]) : 0;
+
+  state.shot = {
+    sol, flight, ghost, spin, off, ap, xg, p: sp.p, onT, out, tech,
+    foot: state.foot, aim: state.aim.slice(), dist: dist3,
+  };
+  state.phase = 'fly';
+  state.t = 0;
+  updateHud();
+}
+
+function resetShot() {
+  state.phase = 'aim';
+  state.shot = null;
+  state.t = 0;
+  updateHud();
+}
+
+/* ============================================================
+   9. UI
+   ============================================================ */
+function renderFeet() {
+  document.getElementById('footR').classList.toggle('on', state.foot === 'R');
+  document.getElementById('footL').classList.toggle('on', state.foot === 'L');
+  document.getElementById('footnote').textContent =
+    state.foot === 'R' ? '右脚本位 · 内脚背向右弯' : '左脚本位 · 内脚背向左弯';
+}
+
+function renderTechs() {
+  const box = document.getElementById('techs');
+  box.innerHTML = '';
+  TECHS.forEach((t, i) => {
+    const spin = spinFor(t, state.foot);
+    const d = document.createElement('div');
+    d.className = 'tech' + (i === state.tech ? ' on' : '');
+    d.innerHTML = `<div class="n"><span class="dot" style="background:${t.color}"></span>${t.name}`
+      + `<span style="margin-left:auto;color:#7d8ea3;font-weight:400">${i + 1}</span></div>`
+      + `<div class="d">${t.zh} · ${t.speed} m/s · ${t.rev > 0 ? t.rev + ' rev/s' : '无旋'}</div>`
+      + `<div class="d" style="color:${Math.abs(spin) > 1e-6 ? '#9fb4c9' : '#7d8ea3'}">${curveWord(spin)}</div>`;
+    d.onclick = () => { state.tech = i; renderTechs(); scheduleTable(); };
+    box.appendChild(d);
+  });
+}
+
+let tableTimer = null;
+function scheduleTable() {
+  if (tableTimer) return;
+  tableTimer = setTimeout(() => { tableTimer = null; computeTable(); renderTable(); }, 70);
+}
+
+function computeTable() {
+  const rows = [];
+  for (const t of TECHS) {
+    for (const f of ['R', 'L']) {
+      const spin = spinFor(t, f);
+      const r = xgAt(state.shooter, state.aim[0], state.aim[1], t.speed, spin, state.gkX);
+      rows.push({ t, f, r });
+    }
+  }
+  state.table = rows;
+}
+
+function renderTable() {
+  const tb = document.getElementById('table');
+  const rows = state.table.slice().sort((a, b) => (b.r ? b.r.xg : -1) - (a.r ? a.r.xg : -1));
+  const mx = Math.max(...state.table.map(r => r.r ? r.r.xg : 0), 0.01);
+  let html = '<tr><td style="color:#7d8ea3">technique</td><td class="r" style="color:#7d8ea3">xG</td></tr>';
+  for (const { t, f, r } of rows) {
+    const v = r ? r.xg : null;
+    const best = rows[0].r && r && Math.abs(v - rows[0].r.xg) < 1e-9;
+    const cur = t.id === TECHS[state.tech].id && f === state.foot;
+    html += `<tr class="${best ? 'best' : ''} ${cur ? 'cur' : ''}"><td>
+      <span class="dot" style="background:${t.color};margin-right:6px"></span>${t.name}
+      <span class="tag">${f === 'R' ? '右' : '左'}脚</span>
+      <span style="color:#7d8ea3"> · ${t.speed}</span></td>
+      <td class="r">${v === null ? '—' : (v * 100).toFixed(0) + '%'}
+      <span class="bar" style="width:${v === null ? 0 : Math.round(52 * v / mx)}px;background:${t.color}"></span></td></tr>`;
+  }
+  tb.innerHTML = html;
+}
+
+function updateHud() {
+  const hud = document.getElementById('hud');
+  const s = state.shot;
+  const tech = TECHS[state.tech];
+  if (!s) {
+    hud.innerHTML = `<div style="color:#7d8ea3">在右上角门框里点一下选择落点，再点球门或按空格射门。</div>
+      <div>射手距门 <b>${state.shooter[1].toFixed(1)} m</b> · 门将偏 <b>${state.gkX.toFixed(2)} m</b></div>
+      <div style="margin-top:5px">脚法: <b>${tech.zh} · ${FEET[state.foot].zh}</b> · ${tech.speed} m/s · ${tech.rev > 0 ? tech.rev + ' rev/s' : '无旋'}</div>`;
+    return;
+  }
+  const color = s.out === 'GOAL' ? '#2ee6a8' : (s.out === 'SAVED' ? '#f72585' : '#8fa3b8');
+  hud.innerHTML = `
+    <div id="outcome" style="color:${color}">${s.out}</div>
+    <div>落点 <b>(${s.aim[0].toFixed(2)}, ${s.aim[1].toFixed(2)}) m</b> · 飞行 <b>${(s.flight.crossing ? s.flight.crossing.t : 0).toFixed(2)} s</b></div>
+    <div>xG <b>${(s.xg * 100).toFixed(1)}%</b> = 在框内 ${(s.onT * 100).toFixed(0)}% × (1 − 扑救 ${(s.p * 100).toFixed(0)}%)</div>
+    <div>${s.tech.zh} · ${FEET[s.foot].zh} · ${s.tech.speed} m/s · ${curveWord(s.spin)}</div>
+    ${s.ap ? `<div>门将预判 <b>(${s.ap.predX.toFixed(2)})</b> · 被骗 <b>${Math.abs(s.ap.predX - s.ap.x).toFixed(2)} m</b>${s.off > 0.01 ? ` · 自转偏移 <b>${s.off.toFixed(2)} m</b>` : ''}</div>` : ''}
+    <div style="color:#7d8ea3">按 <span class="kbd">R</span> 重播 / <span class="kbd">space</span> 回瞄准</div>`;
+}
+
+let hintUntil = 0, hintText = '';
+function flashHint(t) { hintText = t; hintUntil = performance.now() + 1500; }
+
+/* ============================================================
+   10. 主循环
+   ============================================================ */
+const PLAY_RATE = 0.42;
+let lastT = performance.now();
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+
+  if (state.phase === 'fly' && state.shot) {
+    state.t += dt * PLAY_RATE;
+    const end = state.shot.flight.crossing ? state.shot.flight.crossing.t
+      : (state.shot.flight.groundT || 1.5);
+    if (state.t >= end + 0.05) {
+      state.t = end;
+      state.phase = 'done';
+      updateHud();
+    }
+  }
+
+  try {
+    drawScene();
+    drawGoalPanel();
+    if (performance.now() < hintUntil) {
+      sctx.save();
+      sctx.font = '13px ui-sans-serif,sans-serif';
+      sctx.fillStyle = 'rgba(247,37,133,0.95)';
+      sctx.textAlign = 'center';
+      sctx.fillText(hintText, SW / 2, 34);
+      sctx.restore();
+    }
+  } catch (e) {
+    const el = document.getElementById('testout');
+    el.textContent = 'JS ERROR: ' + e.message + '\n' + (e.stack || '').split('\n').slice(0, 3).join('\n');
+    el.style.color = '#f72585';
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ============================================================
+   11. 自测：与 Rust 引擎对拍
+   ============================================================ */
+function runParityTest() {
+  const el = document.getElementById('testout');
+  const F = window.FIXTURES;
+  if (!F || !F.shots || !F.shots.length) { el.textContent = 'no fixtures'; return; }
+  let worst = 0, n = 0, fails = 0;
+  const lines = [];
+  for (const s of F.shots) {
+    const f = simulate(s.start, s.vel, s.axis, s.spin, { dt: 1e-3, stopOnGround: false });
+    let err = 0;
+    if (s.cross && f.crossing) {
+      err = Math.max(err,
+        Math.abs(f.crossing.pos[0] - s.cross[0]),
+        Math.abs(f.crossing.pos[2] - s.cross[1]),
+        Math.abs(f.crossing.t - s.cross[2]));
+    }
+    for (const p of (s.probes || [])) {
+      const q = sampleAt(f, p[0]);
+      err = Math.max(err, Math.hypot(q.pos[0] - p[1], q.pos[1] - p[2], q.pos[2] - p[3]));
+    }
+    n++;
+    worst = Math.max(worst, err);
+    if (err > 2e-3) { fails++; lines.push(`  shot ${n}: err ${err.toExponential(2)} FAIL`); }
+  }
+  el.textContent = (fails ? '✗ FAIL ' : '✓ PASS ')
+    + `${n} shots · worst |Δ| = ${worst.toExponential(2)} m\n`
+    + 'JS 与 Rust 用同一套常量/RK4/阻力曲线；阈值 2 mm。\n'
+    + lines.join('\n');
+  el.style.color = fails ? '#f72585' : '#2ee6a8';
+}
+
+/* ============================================================
+   12. 启动
+   ============================================================ */
+(function boot() {
+  fitCanvas(sceneC, SW, SH);
+  autoCam();
+  renderFeet();
+  renderTechs();
+  computeTable();
+  renderTable();
+  updateHud();
+  runParityTest();
+  requestAnimationFrame(frame);
+
+  // 无头调试：?auto=1&d=25&sx=-6&ax=2.9&az=1.7&tech=3&foot=L&done=1
+  if (location.search.includes('auto')) {
+    const q = k => { const m = location.search.match(new RegExp('[?&]' + k + '=([-\\d.]+)')); return m ? Number(m[1]) : null; };
+    const dq = q('d'); if (dq !== null) state.shooter = [Number(q('sx') ?? 0), clamp(dq, 2.5, 50), 0.11];
+    state.aim = [clamp(q('ax') ?? 3.0, -3.6, 3.6), clamp(q('az') ?? 1.1, 0.1, 2.4)];
+    const ti = q('tech');
+    if (ti !== null) { state.tech = clamp(ti - 1, 0, TECHS.length - 1); }
+    autoCam();
+    if (location.search.includes('foot=L')) state.foot = 'L';
+    if (location.search.includes('foot=R')) state.foot = 'R';
+    renderFeet(); renderTechs();
+    computeTable(); renderTable();
+    setTimeout(() => {
+      shoot();
+      if (location.search.includes('done') && state.shot) {
+        const tt = q('t');
+        state.t = tt !== null ? tt : (state.shot.flight.crossing ? state.shot.flight.crossing.t : 1.2);
+        state.phase = 'done';
+        updateHud();
+      }
+    }, 80);
+  }
+})();
+</script>
+</body>
+</html>

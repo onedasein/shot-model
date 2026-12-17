@@ -1,0 +1,72 @@
+<svg viewBox="0 0 1180 790" width="1180" height="790" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8fa3b8"/></marker></defs>
+<rect width="1180" height="790" fill="#0b1016"/>
+<text x="56.0" y="54.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="26" fill="#e8eef6" text-anchor="start" font-weight="600" opacity="1.0">P0 架构：一个问题，五层，两种数据</text>
+<text x="56.0" y="84.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">射门决策骨架  ·  one question: where, how fast, how much spin  ·  zero dependencies, pure Rust</text>
+<text x="56.0" y="126.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#7d8ea3" text-anchor="start" font-weight="500" opacity="1.0">crate 依赖（箭头 = 调用/使用）</text>
+<rect x="232" y="140" width="300" height="62" rx="9" fill="#111a23" stroke="#ffd166" stroke-width="1.4"/>
+<text x="248.0" y="165.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#e8eef6" text-anchor="start" font-weight="600" opacity="1.0">cli · football-p0</text>
+<text x="248.0" y="185.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">shot | map | sweep | all  ·  参数解析与装配</text>
+<rect x="232" y="246" width="300" height="62" rx="9" fill="#111a23" stroke="#4cc9f0" stroke-width="1.4"/>
+<text x="248.0" y="271.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#e8eef6" text-anchor="start" font-weight="600" opacity="1.0">shotopt · 决策</text>
+<text x="248.0" y="291.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">scan / solver / xg_of / sweep</text>
+<rect x="76" y="372" width="236" height="62" rx="9" fill="#111a23" stroke="#f72585" stroke-width="1.4"/>
+<text x="92.0" y="397.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#e8eef6" text-anchor="start" font-weight="600" opacity="1.0">ballistics · 物理</text>
+<text x="92.0" y="417.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">RK4 轨迹 · 阻力 · 马格努斯</text>
+<rect x="474" y="372" width="236" height="62" rx="9" fill="#111a23" stroke="#f72585" stroke-width="1.4"/>
+<text x="490.0" y="397.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#e8eef6" text-anchor="start" font-weight="600" opacity="1.0">keeper · 对手</text>
+<text x="490.0" y="417.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">反应 → 预判 → 可达集 → p_save</text>
+<rect x="232" y="472" width="300" height="62" rx="9" fill="#111a23" stroke="#9b8cff" stroke-width="1.4"/>
+<text x="248.0" y="497.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#e8eef6" text-anchor="start" font-weight="600" opacity="1.0">viz · 表达</text>
+<text x="248.0" y="517.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">手写 SVG · 三张图</text>
+<line x1="382.0" y1="202.0" x2="382.0" y2="244.0" stroke="#8fa3b8" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="330.0" y1="308.0" x2="194.0" y2="370.0" stroke="#8fa3b8" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="430.0" y1="308.0" x2="592.0" y2="370.0" stroke="#8fa3b8" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M 232 171 L 44 171 L 44 503 L 230 503" fill="none" stroke="#8fa3b8" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="60.0" y="340.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#7d8ea3" text-anchor="start" font-weight="500" opacity="1.0">cli 直接</text>
+<text x="60.0" y="356.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#7d8ea3" text-anchor="start" font-weight="500" opacity="1.0">调用 viz</text>
+<text x="760.0" y="126.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#7d8ea3" text-anchor="start" font-weight="500" opacity="1.0">两种数据契约</text>
+<rect x="756" y="140" width="368" height="188" rx="10" fill="#0f1720" stroke="#2c3a4a" stroke-width="1.2"/>
+<text x="776.0" y="168.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#4cc9f0" text-anchor="start" font-weight="600" opacity="1.0">Flight  —  一条轨迹</text>
+<text x="776.0" y="190.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">samples: [(t, pos, vel)]   1–2 ms 采样</text>
+<text x="776.0" y="208.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">crossing: (x, z, t)         门线穿越点</text>
+<text x="776.0" y="226.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">ground_t: Option&lt;f64&gt;       落地时刻</text>
+<text x="776.0" y="252.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#ffd166" text-anchor="start" font-weight="600" opacity="1.0">Shot — 一次射门</text>
+<text x="776.0" y="272.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">start, vel, spin_axis, spin_rate</text>
+<text x="776.0" y="290.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">出脚方向 (h, e) 由牛顿法反解得到</text>
+<text x="776.0" y="316.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#f72585" text-anchor="start" font-weight="500" opacity="1.0">＝ 物理层和决策层之间唯一的接口</text>
+<rect x="756" y="348" width="368" height="186" rx="10" fill="#0f1720" stroke="#2c3a4a" stroke-width="1.2"/>
+<text x="776.0" y="376.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#ffd166" text-anchor="start" font-weight="600" opacity="1.0">Cell  —  一个格子的答案</text>
+<text x="776.0" y="398.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">aim_x, aim_z       目标落点</text>
+<text x="776.0" y="416.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">speed, spin        最好的踢法</text>
+<text x="776.0" y="434.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">xg                 成功概率</text>
+<text x="776.0" y="452.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">deception          门将被骗了多少米</text>
+<text x="776.0" y="478.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="12" fill="#e8eef6" text-anchor="start" font-weight="500" opacity="1.0">Grid — 37 × 13 个 Cell，取 xg 最大</text>
+<text x="776.0" y="500.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">16835 = 37×13×5×7 次完整评估（4 维搜索）</text>
+<text x="56.0" y="578.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#7d8ea3" text-anchor="start" font-weight="500" opacity="1.0">一个格子里的五步</text>
+<rect x="56" y="596" width="196" height="96" rx="10" fill="#111a23" stroke="#2c3a4a" stroke-width="1.2"/>
+<text x="70.0" y="622.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="13.5" fill="#e8eef6" text-anchor="start" font-weight="600" opacity="1.0">① 反解</text>
+<text x="70.0" y="646.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">牛顿法 ≤14 次</text>
+<text x="70.0" y="664.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">2×2 雅可比</text>
+<line x1="254.0" y1="644.0" x2="274.0" y2="644.0" stroke="#8fa3b8" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="276" y="596" width="196" height="96" rx="10" fill="#111a23" stroke="#2c3a4a" stroke-width="1.2"/>
+<text x="290.0" y="622.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="13.5" fill="#e8eef6" text-anchor="start" font-weight="600" opacity="1.0">② 积分</text>
+<text x="290.0" y="646.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">RK4, 1 ms</text>
+<text x="290.0" y="664.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">阻力+马格努斯</text>
+<line x1="474.0" y1="644.0" x2="494.0" y2="644.0" stroke="#8fa3b8" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="496" y="596" width="196" height="96" rx="10" fill="#111a23" stroke="#2c3a4a" stroke-width="1.2"/>
+<text x="510.0" y="622.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="13.5" fill="#e8eef6" text-anchor="start" font-weight="600" opacity="1.0">③ 门将</text>
+<text x="510.0" y="646.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">反应 0.2 s</text>
+<text x="510.0" y="664.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">+ 0.3 s 后才赌</text>
+<line x1="694.0" y1="644.0" x2="714.0" y2="644.0" stroke="#8fa3b8" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="716" y="596" width="196" height="96" rx="10" fill="#111a23" stroke="#2c3a4a" stroke-width="1.2"/>
+<text x="730.0" y="622.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="13.5" fill="#e8eef6" text-anchor="start" font-weight="600" opacity="1.0">④ 概率</text>
+<text x="730.0" y="646.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">on-target ×</text>
+<text x="730.0" y="664.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">(1 − p_save)</text>
+<line x1="914.0" y1="644.0" x2="934.0" y2="644.0" stroke="#8fa3b8" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="936" y="596" width="196" height="96" rx="10" fill="#111a23" stroke="#2c3a4a" stroke-width="1.2"/>
+<text x="950.0" y="622.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="13.5" fill="#ffd166" text-anchor="start" font-weight="600" opacity="1.0">⑤ 取最大</text>
+<text x="950.0" y="646.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">16835 个里</text>
+<text x="950.0" y="664.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#8fa3b8" text-anchor="start" font-weight="400" opacity="1.0">选 xg 最高</text>
+<text x="56.0" y="726.0" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#7d8ea3" text-anchor="start" font-weight="400" opacity="1.0">所有物理量都是「可调假设」，不是物理常数：commit_lead=0.30 s、σ=0.045·d、可达 3.4 m/s×t + 0.55 m。P1 用 StatsBomb 的真实射门把这几行数字标定出来，接口一行都不用改。</text>
+</svg>

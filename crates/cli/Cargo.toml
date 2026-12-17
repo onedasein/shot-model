@@ -1,0 +1,31 @@
+[package]
+name = "cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "football-p0"
+path = "src/main.rs"
+
+[[bin]]
+name = "football-p1"
+path = "src/bin/p1.rs"
+
+[[bin]]
+name = "football-p2"
+path = "src/bin/p2.rs"
+
+[dependencies]
+ballistics = { path = "../ballistics" }
+keeper = { path = "../keeper" }
+shotopt = { path = "../shotopt" }
+viz = { path = "../viz" }
+tactics = { path = "../tactics" }
+sim = { path = "../sim" }
+rl = { path = "../rl" }
+serde_json = "1"
+
+[[bin]]
+name = "football-p4"
+path = "src/bin/p4.rs"

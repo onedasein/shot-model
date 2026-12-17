@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="640" viewBox="0 0 1140 640" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="1140" height="640" fill="#0b0f14"/>
+<text x="56.00" y="52.00" font-size="26.0" fill="#e8eef6" text-anchor="start" font-weight="600">Trajectory Comparison</text>
+<text x="56.00" y="82.00" font-size="15.0" fill="#8fa3b8" text-anchor="start" font-weight="400">same aim point, different spin  ·  start 20.0 m out</text>
+<text x="70.00" y="104.00" font-size="14.0" fill="#8fa3b8" text-anchor="start" font-weight="500">top view</text>
+<rect x="70.00" y="263.89" width="522.14" height="253.39" fill="none" stroke="#2c3a4a" stroke-width="1.50" stroke-opacity="1.000"/>
+<rect x="190.40" y="432.82" width="281.34" height="84.46" fill="none" stroke="#2c3a4a" stroke-width="1.50" stroke-opacity="0.800"/>
+<line x1="70.00" y1="517.29" x2="592.14" y2="517.29" stroke="#2c3a4a" stroke-width="2.00" stroke-opacity="1.000"/>
+<line x1="274.86" y1="517.29" x2="387.28" y2="517.29" stroke="#dbe4ee" stroke-width="5.00" stroke-opacity="1.000"/>
+<circle cx="331.07" cy="511.29" r="6.00" fill="#e8eef6" fill-opacity="0.500"/>
+<path d="M331.07,210.14 L332.28,222.20 L333.48,234.18 L334.67,246.08 L335.85,257.89 L337.02,269.63 L338.19,281.29 L339.34,292.87 L340.49,304.37 L341.64,315.80 L342.77,327.15 L343.90,338.43 L345.02,349.64 L346.14,360.78 L347.24,371.85 L348.34,382.85 L349.43,393.78 L350.52,404.64 L351.60,415.44 L352.67,426.17 L353.74,436.84 L354.80,447.44 L355.85,457.98 L356.90,468.45 L357.94,478.87 L358.98,489.22 L360.01,499.51 L361.03,509.74" fill="none" stroke="#ffd166" stroke-width="2.40" stroke-opacity="0.950" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M331.07,210.14 L330.93,222.26 L330.89,234.30 L330.96,246.25 L331.13,258.13 L331.41,269.92 L331.78,281.62 L332.25,293.25 L332.83,304.80 L333.49,316.26 L334.25,327.65 L335.10,338.95 L336.04,350.18 L337.07,361.32 L338.19,372.39 L339.40,383.38 L340.68,394.29 L342.05,405.12 L343.51,415.87 L345.04,426.54 L346.65,437.14 L348.34,447.66 L350.10,458.10 L351.94,468.47 L353.85,478.76 L355.83,488.97 L357.89,499.11 L360.01,509.17" fill="none" stroke="#4cc9f0" stroke-width="2.40" stroke-opacity="0.950" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M331.07,210.14 L333.61,221.99 L336.03,233.79 L338.33,245.52 L340.51,257.19 L342.58,268.80 L344.53,280.35 L346.37,291.84 L348.10,303.27 L349.71,314.64 L351.22,325.95 L352.63,337.20 L353.93,348.39 L355.12,359.52 L356.22,370.59 L357.22,381.59 L358.11,392.54 L358.91,403.43 L359.62,414.26 L360.23,425.02 L360.75,435.73 L361.18,446.38 L361.52,456.96 L361.77,467.49 L361.94,477.95 L362.01,488.35 L362.01,498.70 L361.92,508.98" fill="none" stroke="#f72585" stroke-width="2.40" stroke-opacity="0.950" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="331.07" cy="210.14" r="4.50" fill="#e8eef6" fill-opacity="0.900"/>
+<text x="760.00" y="134.00" font-size="14.0" fill="#8fa3b8" text-anchor="start" font-weight="500">goal plane</text>
+<rect x="756.00" y="146.00" width="338.00" height="118.00" fill="#121a23" fill-opacity="1.000"/>
+<rect x="760.00" y="150.00" width="330.00" height="110.00" fill="none" stroke="#dbe4ee" stroke-width="4.00" stroke-opacity="1.000"/>
+<circle cx="925.00" cy="214.92" r="6.00" fill="#ffffff" fill-opacity="0.300"/>
+<text x="925.00" y="236.92" font-size="11.0" fill="#9fb2c6" text-anchor="middle" font-weight="400">GK</text>
+<line x1="1015.16" y1="205.89" x2="1015.16" y2="205.90" stroke="#ffd166" stroke-width="1.20" stroke-opacity="0.550" stroke-dasharray="4 3"/>
+<circle cx="1015.16" cy="205.90" r="4.50" fill="none" stroke="#ffd166" stroke-width="1.40" stroke-opacity="0.800"/>
+<circle cx="1015.16" cy="205.89" r="5.00" fill="#ffd166" fill-opacity="1.000"/>
+<line x1="1015.16" y1="205.90" x2="1002.50" y2="205.65" stroke="#4cc9f0" stroke-width="1.20" stroke-opacity="0.550" stroke-dasharray="4 3"/>
+<circle cx="1002.50" cy="205.65" r="4.50" fill="none" stroke="#4cc9f0" stroke-width="1.40" stroke-opacity="0.800"/>
+<circle cx="1015.16" cy="205.90" r="5.00" fill="#4cc9f0" fill-opacity="1.000"/>
+<line x1="1015.17" y1="205.90" x2="1027.73" y2="205.97" stroke="#f72585" stroke-width="1.20" stroke-opacity="0.550" stroke-dasharray="4 3"/>
+<circle cx="1027.73" cy="205.97" r="4.50" fill="none" stroke="#f72585" stroke-width="1.40" stroke-opacity="0.800"/>
+<circle cx="1015.17" cy="205.90" r="5.00" fill="#f72585" fill-opacity="1.000"/>
+<line x1="760.00" y1="325.00" x2="786.00" y2="325.00" stroke="#ffd166" stroke-width="3.00" stroke-opacity="1.000"/>
+<text x="796.00" y="330.00" font-size="14.0" fill="#c7d4e2" text-anchor="start" font-weight="500">lace · no spin</text>
+<text x="796.00" y="348.00" font-size="12.5" fill="#7d8ea3" text-anchor="start" font-weight="400">xG 0.08  ·  keeper off by -0.00 m</text>
+<line x1="760.00" y1="381.00" x2="786.00" y2="381.00" stroke="#4cc9f0" stroke-width="3.00" stroke-opacity="1.000"/>
+<text x="796.00" y="386.00" font-size="14.0" fill="#c7d4e2" text-anchor="start" font-weight="500">inside foot · +12 rev/s</text>
+<text x="796.00" y="404.00" font-size="12.5" fill="#7d8ea3" text-anchor="start" font-weight="400">xG 0.23  ·  keeper off by -0.28 m</text>
+<line x1="760.00" y1="437.00" x2="786.00" y2="437.00" stroke="#f72585" stroke-width="3.00" stroke-opacity="1.000"/>
+<text x="796.00" y="442.00" font-size="14.0" fill="#c7d4e2" text-anchor="start" font-weight="500">outside foot · -12 rev/s</text>
+<text x="796.00" y="460.00" font-size="12.5" fill="#7d8ea3" text-anchor="start" font-weight="400">xG 0.23  ·  keeper off by 0.28 m</text>
+<text x="760.00" y="552.00" font-size="12.5" fill="#7d8ea3" text-anchor="start" font-weight="400">hollow = keeper's linear prediction</text>
+<text x="760.00" y="572.00" font-size="12.5" fill="#7d8ea3" text-anchor="start" font-weight="400">solid  = actual crossing point</text>
+</svg>

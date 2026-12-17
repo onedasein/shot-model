@@ -1,0 +1,14 @@
+/home/dasein/tools/football/target/release/deps/serde-7035f3a57041e509.d: /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/dasein/tools/football/target/release/build/serde-9f2a778c6d19e2f3/out/private.rs
+
+/home/dasein/tools/football/target/release/deps/libserde-7035f3a57041e509.rlib: /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/dasein/tools/football/target/release/build/serde-9f2a778c6d19e2f3/out/private.rs
+
+/home/dasein/tools/football/target/release/deps/libserde-7035f3a57041e509.rmeta: /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/dasein/tools/football/target/release/build/serde-9f2a778c6d19e2f3/out/private.rs
+
+/home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs:
+/home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs:
+/home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs:
+/home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs:
+/home/dasein/tools/football/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs:
+/home/dasein/tools/football/target/release/build/serde-9f2a778c6d19e2f3/out/private.rs:
+
+# env-dep:OUT_DIR=/home/dasein/tools/football/target/release/build/serde-9f2a778c6d19e2f3/out

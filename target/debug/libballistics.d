@@ -1,0 +1,1 @@
+/home/dasein/tools/football/target/debug/libballistics.rlib: /home/dasein/tools/football/crates/ballistics/src/aero.rs /home/dasein/tools/football/crates/ballistics/src/flight.rs /home/dasein/tools/football/crates/ballistics/src/goal.rs /home/dasein/tools/football/crates/ballistics/src/lib.rs /home/dasein/tools/football/crates/ballistics/src/vec3.rs

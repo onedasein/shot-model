@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="600" viewBox="0 0 1140 600" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="1140" height="600" fill="#0b0f14"/>
+<text x="56.00" y="52.00" font-size="26.0" fill="#e8eef6" text-anchor="start" font-weight="600">Placement Value vs Distance</text>
+<text x="56.00" y="82.00" font-size="15.0" fill="#8fa3b8" text-anchor="start" font-weight="400">same keeper, same technique (lace, 24–30 m/s): aiming for the corner vs shooting at the keeper</text>
+<line x1="100.00" y1="450.00" x2="1000.00" y2="450.00" stroke="#1c2733" stroke-width="1.00" stroke-opacity="1.000"/>
+<text x="88.00" y="454.00" font-size="12.5" fill="#7d8ea3" text-anchor="end" font-weight="400">0.00</text>
+<line x1="100.00" y1="382.00" x2="1000.00" y2="382.00" stroke="#1c2733" stroke-width="1.00" stroke-opacity="1.000"/>
+<text x="88.00" y="386.00" font-size="12.5" fill="#7d8ea3" text-anchor="end" font-weight="400">0.24</text>
+<line x1="100.00" y1="314.00" x2="1000.00" y2="314.00" stroke="#1c2733" stroke-width="1.00" stroke-opacity="1.000"/>
+<text x="88.00" y="318.00" font-size="12.5" fill="#7d8ea3" text-anchor="end" font-weight="400">0.48</text>
+<line x1="100.00" y1="246.00" x2="1000.00" y2="246.00" stroke="#1c2733" stroke-width="1.00" stroke-opacity="1.000"/>
+<text x="88.00" y="250.00" font-size="12.5" fill="#7d8ea3" text-anchor="end" font-weight="400">0.72</text>
+<line x1="100.00" y1="178.00" x2="1000.00" y2="178.00" stroke="#1c2733" stroke-width="1.00" stroke-opacity="1.000"/>
+<text x="88.00" y="182.00" font-size="12.5" fill="#7d8ea3" text-anchor="end" font-weight="400">0.96</text>
+<line x1="100.00" y1="110.00" x2="1000.00" y2="110.00" stroke="#1c2733" stroke-width="1.00" stroke-opacity="1.000"/>
+<text x="88.00" y="114.00" font-size="12.5" fill="#7d8ea3" text-anchor="end" font-weight="400">1.20</text>
+<line x1="100.00" y1="450.00" x2="100.00" y2="455.00" stroke="#7d8ea3" stroke-width="1.00" stroke-opacity="0.700"/>
+<text x="100.00" y="472.00" font-size="12.5" fill="#7d8ea3" text-anchor="middle" font-weight="400">6</text>
+<line x1="260.71" y1="450.00" x2="260.71" y2="455.00" stroke="#7d8ea3" stroke-width="1.00" stroke-opacity="0.700"/>
+<text x="260.71" y="472.00" font-size="12.5" fill="#7d8ea3" text-anchor="middle" font-weight="400">11</text>
+<line x1="421.43" y1="450.00" x2="421.43" y2="455.00" stroke="#7d8ea3" stroke-width="1.00" stroke-opacity="0.700"/>
+<text x="421.43" y="472.00" font-size="12.5" fill="#7d8ea3" text-anchor="middle" font-weight="400">16</text>
+<line x1="614.29" y1="450.00" x2="614.29" y2="455.00" stroke="#7d8ea3" stroke-width="1.00" stroke-opacity="0.700"/>
+<text x="614.29" y="472.00" font-size="12.5" fill="#7d8ea3" text-anchor="middle" font-weight="400">22</text>
+<line x1="807.14" y1="450.00" x2="807.14" y2="455.00" stroke="#7d8ea3" stroke-width="1.00" stroke-opacity="0.700"/>
+<text x="807.14" y="472.00" font-size="12.5" fill="#7d8ea3" text-anchor="middle" font-weight="400">28</text>
+<line x1="1000.00" y1="450.00" x2="1000.00" y2="455.00" stroke="#7d8ea3" stroke-width="1.00" stroke-opacity="0.700"/>
+<text x="1000.00" y="472.00" font-size="12.5" fill="#7d8ea3" text-anchor="middle" font-weight="400">34</text>
+<text x="550.00" y="498.00" font-size="14.0" fill="#8fa3b8" text-anchor="middle" font-weight="400">distance to goal (m)</text>
+<text x="100.00" y="96.00" font-size="13.0" fill="#8fa3b8" text-anchor="start" font-weight="500">xG</text>
+<path d="M100.00,167.14 L164.29,168.56 L228.57,173.17 L292.86,186.39 L357.14,200.24 L421.43,255.36 L485.71,284.72 L550.00,300.48 L614.29,327.01 L678.57,372.26 L742.86,372.26 L807.14,376.13 L871.43,376.13 L935.71,376.13 L1000.00,386.73" fill="none" stroke="#fde725" stroke-width="2.60" stroke-opacity="1.000" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100.00,423.53 L164.29,423.52 L228.57,423.60 L292.86,423.75 L357.14,423.83 L421.43,424.78 L485.71,424.94 L550.00,426.08 L614.29,427.04 L678.57,427.04 L742.86,427.04 L807.14,428.32 L871.43,432.57 L935.71,432.57 L1000.00,432.77" fill="none" stroke="#4cc9f0" stroke-width="2.20" stroke-opacity="0.900" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100.00" cy="167.14" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="100.00" cy="423.53" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="164.29" cy="168.56" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="164.29" cy="423.52" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="228.57" cy="173.17" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="228.57" cy="423.60" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="292.86" cy="186.39" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="292.86" cy="423.75" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="357.14" cy="200.24" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="357.14" cy="423.83" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="421.43" cy="255.36" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="421.43" cy="424.78" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="485.71" cy="284.72" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="485.71" cy="424.94" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="550.00" cy="300.48" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="550.00" cy="426.08" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="614.29" cy="327.01" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="614.29" cy="427.04" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="678.57" cy="372.26" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="678.57" cy="427.04" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="742.86" cy="372.26" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="742.86" cy="427.04" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="807.14" cy="376.13" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="807.14" cy="428.32" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="871.43" cy="376.13" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="871.43" cy="432.57" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="935.71" cy="376.13" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="935.71" cy="432.57" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<circle cx="1000.00" cy="386.73" r="3.20" fill="#fde725" fill-opacity="1.000"/>
+<circle cx="1000.00" cy="432.77" r="2.60" fill="#4cc9f0" fill-opacity="0.900"/>
+<text x="1010.00" y="390.73" font-size="13.0" fill="#fde725" text-anchor="start" font-weight="600">corner aim</text>
+<text x="1010.00" y="436.77" font-size="13.0" fill="#4cc9f0" text-anchor="start" font-weight="600">at the keeper</text>
+<text x="56.00" y="520.00" font-size="13.0" fill="#7d8ea3" text-anchor="start" font-weight="400">Gap between the curves = value of shot selection alone, with identical technique and no extra skill.</text>
+</svg>
