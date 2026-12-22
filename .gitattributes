@@ -2,3 +2,4 @@ out/*.html linguist-generated=true
 out/*.html linguist-vendored=true
 web/*.html linguist-generated=true
 web/*.html linguist-vendored=true
+
